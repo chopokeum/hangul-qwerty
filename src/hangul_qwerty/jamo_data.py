@@ -1,4 +1,4 @@
-from .jamo import JamoCodePoint, SimpleJamo, CompoundJamo
+from .jamo import CompoundJamo, JamoCodePoint, SimpleJamo
 
 # ==============================================================================
 # 단순 자모 (Simple Jamo)

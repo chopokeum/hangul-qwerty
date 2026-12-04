@@ -1,5 +1,5 @@
 from .jamo import Jamo
-from .jamo_data import SIMPLE_JAMOS, DOUBLE_JUNGSEONG, DOUBLE_JONGSEONG
+from .jamo_data import DOUBLE_JONGSEONG, DOUBLE_JUNGSEONG, SIMPLE_JAMOS
 
 JAMO_TO_QWERTY: dict[int, list[int]] = {
     # 초성

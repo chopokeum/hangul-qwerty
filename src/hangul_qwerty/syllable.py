@@ -1,9 +1,9 @@
-from .jamo import Jamo, SimpleJamo, CompoundJamo
-from .jamo_data import SIMPLE_JAMOS, DOUBLE_JUNGSEONG, DOUBLE_JONGSEONG
+from .jamo import CompoundJamo, Jamo, SimpleJamo
+from .jamo_data import DOUBLE_JONGSEONG, DOUBLE_JUNGSEONG, SIMPLE_JAMOS
 
-JUNGSEONG_BY_PARTS = {dv.split: dv for dv in DOUBLE_JUNGSEONG}
+_JUNGSEONG_BY_PARTS = {dv.split: dv for dv in DOUBLE_JUNGSEONG}
 
-JONGSEONG_BY_PARTS = {dc.split: dc for dc in DOUBLE_JONGSEONG}
+_JONGSEONG_BY_PARTS = {dc.split: dc for dc in DOUBLE_JONGSEONG}
 
 
 def find_choseong(compat_codepoint: int) -> SimpleJamo | None:
@@ -42,7 +42,7 @@ def find_jongseong(compat_codepoint: int) -> SimpleJamo | None:
     return None
 
 
-class HangulSyllable:
+class Syllable:
     def __init__(self):
         self._choseong: Jamo | None = None
         self._jungseong: Jamo | None = None
@@ -70,7 +70,7 @@ class HangulSyllable:
             return False
 
         if isinstance(self._jungseong, SimpleJamo):
-            compound_jamo = JUNGSEONG_BY_PARTS.get((self._jungseong, sub_jungseong))
+            compound_jamo = _JUNGSEONG_BY_PARTS.get((self._jungseong, sub_jungseong))
             if compound_jamo:
                 self._jungseong = compound_jamo
                 return True
@@ -83,7 +83,7 @@ class HangulSyllable:
             return False
 
         if isinstance(self._jongseong, SimpleJamo):
-            compound_jamo = JONGSEONG_BY_PARTS.get((self._jongseong, sub_jongseong))
+            compound_jamo = _JONGSEONG_BY_PARTS.get((self._jongseong, sub_jongseong))
             if compound_jamo:
                 self._jongseong = compound_jamo
                 return True
@@ -110,12 +110,12 @@ class HangulSyllable:
         if not self.is_composable():
             return ""
 
-        result = [
-            self._choseong.codepoint.choseong,
-            self._jungseong.codepoint.jungseong,
-        ]
-
-        if self._jongseong:
-            result.append(self._jongseong.codepoint.jongseong)
-
-        return "".join(chr(codepoint) for codepoint in result)
+        return "".join(
+            chr(codepoint)
+            for codepoint in (
+                self._choseong.codepoint.choseong if self._choseong else None,
+                self._jungseong.codepoint.jungseong if self._jungseong else None,
+                self._jongseong.codepoint.jongseong if self._jongseong else None,
+            )
+            if codepoint is not None
+        )

@@ -1,12 +1,12 @@
-from .hangul_syllable import HangulSyllable
+from .syllable import Syllable
 
 
 def combine_hangul(compat_codepoints: list[int]) -> str:
     index = 0
-    result: list[int | HangulSyllable] = []
+    result: list[int | Syllable] = []
 
     while index < len(compat_codepoints):
-        syllable = HangulSyllable()
+        syllable = Syllable()
 
         first = compat_codepoints[index]
         index += 1
@@ -17,7 +17,7 @@ def combine_hangul(compat_codepoints: list[int]) -> str:
                 not choseong_set
                 and syllable.try_set_jungseong(first)
                 and result
-                and isinstance(result[-1], HangulSyllable)
+                and isinstance(result[-1], Syllable)
         ):
             consonant = result[-1].pop_jongseong()
             if consonant:
@@ -46,4 +46,4 @@ def combine_hangul(compat_codepoints: list[int]) -> str:
 
         result.append(syllable)
 
-    return "".join(str(v) if isinstance(v, HangulSyllable) else chr(v) for v in result)
+    return "".join(str(v) if isinstance(v, Syllable) else chr(v) for v in result)

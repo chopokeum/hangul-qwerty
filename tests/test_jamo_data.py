@@ -2,12 +2,14 @@ from pathlib import Path
 
 from hangul_qwerty.jamo_data import *
 
+from .utils import fmt_unicode
+
 _DELIMITER = ", "
 _REFERENCE_URL = "https://www.compart.com/en/unicode"
 
 
 def format_codepoint(value: int) -> str:
-    code = f"U+{value:04X}"
+    code = fmt_unicode(value)
     return f"[{code}]({_REFERENCE_URL}/{code})"
 
 
@@ -19,27 +21,19 @@ def codepoint_to_str(codepoint: JamoCodePoint) -> str:
     )
 
     return _DELIMITER.join(
-        "{}: {} ({})".format(
-            name,
-            format_codepoint(value),
-            chr(value)
-        )
+        "{}: {} ({})".format(name, format_codepoint(value), chr(value))
         for name, value in jamos
         if value is not None
     )
 
 
 def compat_codepoint_to_str(compat_codepoint: int) -> str:
-    return "{} ({})".format(
-        format_codepoint(compat_codepoint),
-        chr(compat_codepoint)
-    )
+    return "{} ({})".format(format_codepoint(compat_codepoint), chr(compat_codepoint))
 
 
 def qwerty_to_str(qwerty: tuple[int, ...]) -> str:
     return _DELIMITER.join(
-        "{} ({})".format(format_codepoint(q), chr(q))
-        for q in qwerty
+        "{} ({})".format(format_codepoint(q), chr(q)) for q in qwerty
     )
 
 
@@ -54,17 +48,20 @@ def test_generate_markdown_tbl():
         lines.append(
             f"| {codepoint_to_str(jamo.codepoint)} "
             f"| {compat_codepoint_to_str(jamo.compat_codepoint)} "
-            f"| {qwerty_to_str(jamo.qwerty)} |")
+            f"| {qwerty_to_str(jamo.qwerty)} |"
+        )
 
     for title, jamos in (
-            ("복합 모음 (중성)", DOUBLE_JUNGSEONG),
-            ("복합 자음 (종성)", DOUBLE_JONGSEONG),
+        ("복합 모음 (중성)", DOUBLE_JUNGSEONG),
+        ("복합 자음 (종성)", DOUBLE_JONGSEONG),
     ):
-        lines.extend([
-            f"\n## {title}\n",
-            "| 한글 자모(Hangul Jamo) | 구성 요소 |",
-            "| -- | -- |",
-        ])
+        lines.extend(
+            [
+                f"\n## {title}\n",
+                "| 한글 자모(Hangul Jamo) | 구성 요소 |",
+                "| -- | -- |",
+            ]
+        )
 
         for jamo in jamos:
             first, second = jamo.split
