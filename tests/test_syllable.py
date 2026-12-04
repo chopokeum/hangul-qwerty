@@ -256,7 +256,7 @@ class TestSyllable:
         # 첫 번째 자음이 남아 있는지 확인한다.
         assert str(syllable) == nfd(remain)
 
-        # 남은 단일 종성도 다시 분리할 수 있는지 확인한다.
+        # 남은 단순 종성도 다시 분리할 수 있는지 확인한다.
         popped = syllable.pop_jongseong()
         assert popped is not None
         assert popped.compat_codepoint == ord(first)

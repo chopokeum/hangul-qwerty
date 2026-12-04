@@ -5,7 +5,7 @@ from .jamo import CompoundJamo, JamoCodePoint, SimpleJamo
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# 자음 (19개)
+# 단순 자음 (19개)
 # ------------------------------------------------------------------------------
 _Kiyeok = SimpleJamo(
     codepoint=JamoCodePoint(choseong=0x1100, jongseong=0x11A8),
@@ -104,7 +104,7 @@ _Hieuh = SimpleJamo(
 )
 
 # ------------------------------------------------------------------------------
-# 모음 (21개)
+# 단순 모음 (14개)
 # ------------------------------------------------------------------------------
 _A = SimpleJamo(codepoint=JamoCodePoint(jungseong=0x1161), compat_codepoint=0x314F, qwerty=(0x6B, 0x4B,))
 _Ae = SimpleJamo(codepoint=JamoCodePoint(jungseong=0x1162), compat_codepoint=0x3150, qwerty=(0x6F,))
