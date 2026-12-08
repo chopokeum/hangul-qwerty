@@ -38,28 +38,28 @@
 
 ## 복합 모음 (중성)
 
-| 한글 자모(Hangul Jamo) | 구성 요소 |
-| -- | -- |
-| 중성: [U+116A](https://www.compart.com/en/unicode/U+116A) (ᅪ) | (ㅗ) + (ㅏ) |
-| 중성: [U+116B](https://www.compart.com/en/unicode/U+116B) (ᅫ) | (ㅗ) + (ㅐ) |
-| 중성: [U+116C](https://www.compart.com/en/unicode/U+116C) (ᅬ) | (ㅗ) + (ㅣ) |
-| 중성: [U+116F](https://www.compart.com/en/unicode/U+116F) (ᅯ) | (ㅜ) + (ㅓ) |
-| 중성: [U+1170](https://www.compart.com/en/unicode/U+1170) (ᅰ) | (ㅜ) + (ㅔ) |
-| 중성: [U+1171](https://www.compart.com/en/unicode/U+1171) (ᅱ) | (ㅜ) + (ㅣ) |
-| 중성: [U+1174](https://www.compart.com/en/unicode/U+1174) (ᅴ) | (ㅡ) + (ㅣ) |
+| 한글 자모(Hangul Jamo) | 한글 호환 자모(Hangul Compatibility Jamo) | 구성 요소 |
+| -- | -- | -- |
+| 중성: [U+116A](https://www.compart.com/en/unicode/U+116A) (ᅪ) | [U+3158](https://www.compart.com/en/unicode/U+3158) (ㅘ) | (ㅗ) + (ㅏ) |
+| 중성: [U+116B](https://www.compart.com/en/unicode/U+116B) (ᅫ) | [U+3159](https://www.compart.com/en/unicode/U+3159) (ㅙ) | (ㅗ) + (ㅐ) |
+| 중성: [U+116C](https://www.compart.com/en/unicode/U+116C) (ᅬ) | [U+315A](https://www.compart.com/en/unicode/U+315A) (ㅚ) | (ㅗ) + (ㅣ) |
+| 중성: [U+116F](https://www.compart.com/en/unicode/U+116F) (ᅯ) | [U+315D](https://www.compart.com/en/unicode/U+315D) (ㅝ) | (ㅜ) + (ㅓ) |
+| 중성: [U+1170](https://www.compart.com/en/unicode/U+1170) (ᅰ) | [U+315E](https://www.compart.com/en/unicode/U+315E) (ㅞ) | (ㅜ) + (ㅔ) |
+| 중성: [U+1171](https://www.compart.com/en/unicode/U+1171) (ᅱ) | [U+315F](https://www.compart.com/en/unicode/U+315F) (ㅟ) | (ㅜ) + (ㅣ) |
+| 중성: [U+1174](https://www.compart.com/en/unicode/U+1174) (ᅴ) | [U+3162](https://www.compart.com/en/unicode/U+3162) (ㅢ) | (ㅡ) + (ㅣ) |
 
 ## 복합 자음 (종성)
 
-| 한글 자모(Hangul Jamo) | 구성 요소 |
-| -- | -- |
-| 종성: [U+11AA](https://www.compart.com/en/unicode/U+11AA) (ᆪ) | (ㄱ) + (ㅅ) |
-| 종성: [U+11AC](https://www.compart.com/en/unicode/U+11AC) (ᆬ) | (ㄴ) + (ㅈ) |
-| 종성: [U+11AD](https://www.compart.com/en/unicode/U+11AD) (ᆭ) | (ㄴ) + (ㅎ) |
-| 종성: [U+11B0](https://www.compart.com/en/unicode/U+11B0) (ᆰ) | (ㄹ) + (ㄱ) |
-| 종성: [U+11B1](https://www.compart.com/en/unicode/U+11B1) (ᆱ) | (ㄹ) + (ㅁ) |
-| 종성: [U+11B2](https://www.compart.com/en/unicode/U+11B2) (ᆲ) | (ㄹ) + (ㅂ) |
-| 종성: [U+11B3](https://www.compart.com/en/unicode/U+11B3) (ᆳ) | (ㄹ) + (ㅅ) |
-| 종성: [U+11B4](https://www.compart.com/en/unicode/U+11B4) (ᆴ) | (ㄹ) + (ㅌ) |
-| 종성: [U+11B5](https://www.compart.com/en/unicode/U+11B5) (ᆵ) | (ㄹ) + (ㅍ) |
-| 종성: [U+11B6](https://www.compart.com/en/unicode/U+11B6) (ᆶ) | (ㄹ) + (ㅎ) |
-| 종성: [U+11B9](https://www.compart.com/en/unicode/U+11B9) (ᆹ) | (ㅂ) + (ㅅ) |
+| 한글 자모(Hangul Jamo) | 한글 호환 자모(Hangul Compatibility Jamo) | 구성 요소 |
+| -- | -- | -- |
+| 종성: [U+11AA](https://www.compart.com/en/unicode/U+11AA) (ᆪ) | [U+3133](https://www.compart.com/en/unicode/U+3133) (ㄳ) | (ㄱ) + (ㅅ) |
+| 종성: [U+11AC](https://www.compart.com/en/unicode/U+11AC) (ᆬ) | [U+3135](https://www.compart.com/en/unicode/U+3135) (ㄵ) | (ㄴ) + (ㅈ) |
+| 종성: [U+11AD](https://www.compart.com/en/unicode/U+11AD) (ᆭ) | [U+3136](https://www.compart.com/en/unicode/U+3136) (ㄶ) | (ㄴ) + (ㅎ) |
+| 종성: [U+11B0](https://www.compart.com/en/unicode/U+11B0) (ᆰ) | [U+313A](https://www.compart.com/en/unicode/U+313A) (ㄺ) | (ㄹ) + (ㄱ) |
+| 종성: [U+11B1](https://www.compart.com/en/unicode/U+11B1) (ᆱ) | [U+313B](https://www.compart.com/en/unicode/U+313B) (ㄻ) | (ㄹ) + (ㅁ) |
+| 종성: [U+11B2](https://www.compart.com/en/unicode/U+11B2) (ᆲ) | [U+313C](https://www.compart.com/en/unicode/U+313C) (ㄼ) | (ㄹ) + (ㅂ) |
+| 종성: [U+11B3](https://www.compart.com/en/unicode/U+11B3) (ᆳ) | [U+313D](https://www.compart.com/en/unicode/U+313D) (ㄽ) | (ㄹ) + (ㅅ) |
+| 종성: [U+11B4](https://www.compart.com/en/unicode/U+11B4) (ᆴ) | [U+313E](https://www.compart.com/en/unicode/U+313E) (ㄾ) | (ㄹ) + (ㅌ) |
+| 종성: [U+11B5](https://www.compart.com/en/unicode/U+11B5) (ᆵ) | [U+313F](https://www.compart.com/en/unicode/U+313F) (ㄿ) | (ㄹ) + (ㅍ) |
+| 종성: [U+11B6](https://www.compart.com/en/unicode/U+11B6) (ᆶ) | [U+3140](https://www.compart.com/en/unicode/U+3140) (ㅀ) | (ㄹ) + (ㅎ) |
+| 종성: [U+11B9](https://www.compart.com/en/unicode/U+11B9) (ᆹ) | [U+3144](https://www.compart.com/en/unicode/U+3144) (ㅄ) | (ㅂ) + (ㅅ) |

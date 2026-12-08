@@ -2,10 +2,13 @@ from pathlib import Path
 
 from hangul_qwerty.jamo_data import *
 
-from .utils import fmt_unicode
-
 _DELIMITER = ", "
 _REFERENCE_URL = "https://www.compart.com/en/unicode"
+
+
+def fmt_unicode(value: int) -> str:
+    """Format a Unicode code point as U+XXXX."""
+    return f"U+{value:04X}"
 
 
 def format_codepoint(value: int) -> str:
@@ -58,8 +61,8 @@ def test_generate_markdown_tbl():
         lines.extend(
             [
                 f"\n## {title}\n",
-                "| 한글 자모(Hangul Jamo) | 구성 요소 |",
-                "| -- | -- |",
+                "| 한글 자모(Hangul Jamo) | 한글 호환 자모(Hangul Compatibility Jamo) | 구성 요소 |",
+                "| -- | -- | -- |",
             ]
         )
 
@@ -67,6 +70,7 @@ def test_generate_markdown_tbl():
             first, second = jamo.split
             lines.append(
                 f"| {codepoint_to_str(jamo.codepoint)} "
+                f"| {compat_codepoint_to_str(jamo.compat_codepoint)} "
                 f"| ({chr(first.compat_codepoint)}) + ({chr(second.compat_codepoint)}) |"
             )
 

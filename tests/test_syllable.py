@@ -13,40 +13,43 @@ from .utils import nfd
 # ------------------------------------------------------------------------------
 # find_*
 # ------------------------------------------------------------------------------
-def test_find_choseong_for_all(all_simple_choseong):
-    codepoint = ord(all_simple_choseong)
+@pytest.mark.parametrize("char", list("ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ"))
+def test_find_choseong_for_all(char):
+    codepoint = ord(char)
     jamo = find_choseong(codepoint)
     assert jamo is not None and jamo.compat_codepoint == codepoint
 
 
-def test_find_choseong_rejects_vowel(random_simple_jungseong):
-    codepoint = ord(random_simple_jungseong)
+@pytest.mark.parametrize("char", list("ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅛㅜㅠㅡㅣ"))
+def test_find_choseong_rejects_vowel(char):
+    codepoint = ord(char)
     jamo = find_choseong(codepoint)
     assert jamo is None
 
 
-def test_find_jungseong_for_all(all_simple_jungseong):
-    codepoint = ord(all_simple_jungseong)
+@pytest.mark.parametrize("char", list("ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅛㅜㅠㅡㅣ"))
+def test_find_jungseong_for_all(char):
+    codepoint = ord(char)
     jamo = find_jungseong(codepoint)
     assert jamo is not None and jamo.compat_codepoint == codepoint
 
 
-def test_find_jungseong_rejects_compound(random_compound_jungseong):
-    codepoint = ord(random_compound_jungseong)
-    jamo = find_jungseong(codepoint)
+@pytest.mark.parametrize("char", list("ㅘㅙㅚㅝㅞㅟㅢ"))
+def test_find_jungseong_rejects_compound(char):
+    jamo = find_jungseong(ord(char))
     assert jamo is None
 
 
-def test_find_jongseong_for_all(all_simple_jongseong):
-    codepoint = ord(all_simple_jongseong)
+@pytest.mark.parametrize("char", list("ㄱㄲㄴㄷㄹㅁㅂㅅㅆㅇㅈㅊㅋㅌㅍㅎ"))
+def test_find_jongseong_for_all(char):
+    codepoint = ord(char)
     jamo = find_jongseong(codepoint)
     assert jamo is not None and jamo.compat_codepoint == codepoint
 
 
 @pytest.mark.parametrize("char", list("ㄸㅃㅉ"))
 def test_find_jongseong_rejects_tense_consonants(char):
-    codepoint = ord(char)
-    jamo = find_jongseong(codepoint)
+    jamo = find_jongseong(ord(char))
     assert jamo is None
 
 
@@ -62,15 +65,15 @@ class TestSyllable:
         assert syllable.is_composable() is False
         assert str(syllable) == ""
 
-    def test_choseong_only_is_not_composable(self, random_simple_choseong):
+    def test_choseong_only_is_not_composable(self):
         syllable = Syllable()
-        syllable.try_set_choseong(ord(random_simple_choseong))
+        syllable.try_set_choseong(ord("ㄱ"))
         assert syllable.is_composable() is False
         assert str(syllable) == ""
 
-    def test_jungseong_only_is_not_composable(self, random_simple_jungseong):
+    def test_jungseong_only_is_not_composable(self):
         syllable = Syllable()
-        syllable.try_set_jungseong(ord(random_simple_jungseong))
+        syllable.try_set_jungseong(ord("ㅏ"))
         assert not syllable.is_composable()
         assert str(syllable) == ""
 

@@ -139,26 +139,26 @@ SIMPLE_JAMOS = [
 # ==============================================================================
 # 복합 모음 (중성)
 DOUBLE_JUNGSEONG: list[CompoundJamo] = [
-    CompoundJamo(codepoint=JamoCodePoint(jungseong=0x116A), split=(_O, _A,)),
-    CompoundJamo(codepoint=JamoCodePoint(jungseong=0x116B), split=(_O, _Ae,)),
-    CompoundJamo(codepoint=JamoCodePoint(jungseong=0x116C), split=(_O, _I,)),
-    CompoundJamo(codepoint=JamoCodePoint(jungseong=0x116F), split=(_U, _Eo,)),
-    CompoundJamo(codepoint=JamoCodePoint(jungseong=0x1170), split=(_U, _E,)),
-    CompoundJamo(codepoint=JamoCodePoint(jungseong=0x1171), split=(_U, _I,)),
-    CompoundJamo(codepoint=JamoCodePoint(jungseong=0x1174), split=(_Eu, _I,)),
+    CompoundJamo(codepoint=JamoCodePoint(jungseong=0x116A), compat_codepoint=0x3158, split=(_O, _A,)),
+    CompoundJamo(codepoint=JamoCodePoint(jungseong=0x116B), compat_codepoint=0x3159, split=(_O, _Ae,)),
+    CompoundJamo(codepoint=JamoCodePoint(jungseong=0x116C), compat_codepoint=0x315A, split=(_O, _I,)),
+    CompoundJamo(codepoint=JamoCodePoint(jungseong=0x116F), compat_codepoint=0x315D, split=(_U, _Eo,)),
+    CompoundJamo(codepoint=JamoCodePoint(jungseong=0x1170), compat_codepoint=0x315E, split=(_U, _E,)),
+    CompoundJamo(codepoint=JamoCodePoint(jungseong=0x1171), compat_codepoint=0x315F, split=(_U, _I,)),
+    CompoundJamo(codepoint=JamoCodePoint(jungseong=0x1174), compat_codepoint=0x3162, split=(_Eu, _I,)),
 ]
 
 # 복합 자음 (종성)
 DOUBLE_JONGSEONG = [
-    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11AA), split=(_Kiyeok, _Sios,)),
-    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11AC), split=(_Nieun, _Cieuc,)),
-    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11AD), split=(_Nieun, _Hieuh,)),
-    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B0), split=(_Rieul, _Kiyeok,)),
-    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B1), split=(_Rieul, _Mieum,)),
-    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B2), split=(_Rieul, _Pieup,)),
-    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B3), split=(_Rieul, _Sios,)),
-    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B4), split=(_Rieul, _Thieuth,)),
-    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B5), split=(_Rieul, _Phieuph,)),
-    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B6), split=(_Rieul, _Hieuh,)),
-    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B9), split=(_Pieup, _Sios,)),
+    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11AA), compat_codepoint=0x3133, split=(_Kiyeok, _Sios,)),
+    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11AC), compat_codepoint=0x3135, split=(_Nieun, _Cieuc,)),
+    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11AD), compat_codepoint=0x3136, split=(_Nieun, _Hieuh,)),
+    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B0), compat_codepoint=0x313A, split=(_Rieul, _Kiyeok,)),
+    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B1), compat_codepoint=0x313B, split=(_Rieul, _Mieum,)),
+    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B2), compat_codepoint=0x313C, split=(_Rieul, _Pieup,)),
+    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B3), compat_codepoint=0x313D, split=(_Rieul, _Sios,)),
+    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B4), compat_codepoint=0x313E, split=(_Rieul, _Thieuth,)),
+    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B5), compat_codepoint=0x313F, split=(_Rieul, _Phieuph,)),
+    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B6), compat_codepoint=0x3140, split=(_Rieul, _Hieuh,)),
+    CompoundJamo(codepoint=JamoCodePoint(jongseong=0x11B9), compat_codepoint=0x3144, split=(_Pieup, _Sios,)),
 ]

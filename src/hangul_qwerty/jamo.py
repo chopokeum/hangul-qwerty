@@ -11,7 +11,12 @@ class JamoCodePoint:
 
 class Jamo(Protocol):
     @property
-    def codepoint(self) -> JamoCodePoint: ...
+    def codepoint(self) -> JamoCodePoint:
+        """한글 자모(Hangul Jamo) 코드 포인트"""
+
+    @property
+    def compat_codepoint(self) -> int:
+        """한글 호환 자모(Hangul Compatibility Jamo) 코드 포인트"""
 
 
 @dataclass(frozen=True)
@@ -24,4 +29,5 @@ class SimpleJamo:
 @dataclass(frozen=True)
 class CompoundJamo:
     codepoint: JamoCodePoint
+    compat_codepoint: int
     split: tuple[SimpleJamo, SimpleJamo]
