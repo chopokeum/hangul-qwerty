@@ -36,20 +36,17 @@ if (-not (Test-Path (Join-Path $ProjectDir ".python-version"))) {
 }
 
 # Python 버전 확인
-$PythonVersion = (& pyenv version-name 2>$null | Select-Object -First 1)
-if ($PythonVersion) { $PythonVersion = $PythonVersion.Trim() }
-if (-not $PythonVersion) {
-    Stop-WithError "Could not determine Python version from pyenv."
-}
-
+$PythonVersion = (& pyenv local 2>$null | Select-Object -First 1)
 Write-Host "[INFO] Python version: $PythonVersion"
 
 # Python 설치 확인
-$Installed = @(& pyenv versions --bare 2>$null | ForEach-Object { $_.Trim() })
-if ($Installed -notcontains $PythonVersion) {
-    Write-Host "[ERROR] Python $PythonVersion is not installed."
-    Write-Host "[INFO] Run: pyenv install $PythonVersion"
-    exit 1
+pyenv prefix $PythonVersion *>$null
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "[INFO] Python $PythonVersion is not installed. Installing..."
+    pyenv install --skip-existing $PythonVersion
+    if ($LASTEXITCODE -ne 0) {
+        Stop-WithError "Failed to install Python $PythonVersion."
+    }
 }
 
 # 가상환경 생성

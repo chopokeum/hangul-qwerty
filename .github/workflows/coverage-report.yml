@@ -1,0 +1,48 @@
+name: coverage-report
+
+on:
+  workflow_dispatch:
+
+jobs:
+  coverage-report:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate HTML coverage report
+        run: |
+          pytest --cov \
+            --cov-report=html \
+            --cov-report=json:coverage.json
+
+          COVERAGE=$(jq -r '.totals.percent_covered | floor' coverage.json)
+          echo "COVERAGE=$COVERAGE" >> "$GITHUB_ENV"
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: htmlcov/
+
+      - name: Update coverage badge
+        uses: schneegans/dynamic-badges-action@v1.9.0
+        with:
+          auth: ${{ secrets.GIST_SECRET }}
+          gistID: 5b6ae5c9433493a6fde1827bd8df0916
+          filename: hangul-qwerty-code-coverage-badge.json
+          label: coverage
+          message: "${{ env.COVERAGE }}%"
+          valColorRange: ${{ env.COVERAGE }}
+          maxColorRange: 100
+          minColorRange: 0

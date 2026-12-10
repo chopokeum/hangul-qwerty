@@ -1,5 +1,7 @@
 # hangul-qwerty: 한/영타 변환기
 
+![coverage badge](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/chopokeum/5b6ae5c9433493a6fde1827bd8df0916/raw/hangul-qwerty-code-coverage-badge.json)
+
 영문 자판으로 잘못 입력된 한글, 또는 한글 자판으로 잘못 입력된 영문을 변환하는 라이브러리입니다.
 
 **두벌식 자판**만 지원합니다.

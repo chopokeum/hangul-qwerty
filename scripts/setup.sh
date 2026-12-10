@@ -2,7 +2,7 @@
 
 set -e
 
-SCRIPTS_DIR="$(cd "$(dirname "$0")" && pwd)"
+SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPTS_DIR/.." && pwd)"
 cd "$PROJECT_DIR"
 
@@ -26,15 +26,16 @@ if [ ! -f "$PROJECT_DIR/.python-version" ]; then
 fi
 
 # Python 버전 확인
-PYTHON_VERSION="$(pyenv version-name)"
-
+PYTHON_VERSION="$(pyenv local)"
 echo "[INFO] Python version: $PYTHON_VERSION"
 
 # Python 설치 확인
 if ! pyenv prefix "$PYTHON_VERSION" >/dev/null 2>&1; then
-    echo "[ERROR] Python $PYTHON_VERSION is not installed."
-    echo "[INFO] Run: pyenv install $PYTHON_VERSION"
-    exit 1
+    echo "[INFO] Python $PYTHON_VERSION is not installed. Installing..."
+    if ! pyenv install --skip-existing "$PYTHON_VERSION"; then
+        echo "[ERROR] Failed to install Python $PYTHON_VERSION."
+        exit 1
+    fi
 fi
 
 # 가상환경 생성
