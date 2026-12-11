@@ -1,0 +1,32 @@
+name: Get configuration
+
+on:
+  workflow_dispatch:
+
+  workflow_call:
+    outputs:
+      version:
+        value: ${{ jobs.get-version.outputs.version }}
+
+env:
+    CONFIG_FILE_PATH: setup.cfg
+
+jobs:
+  get-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - id: version
+        run: |
+          VERSION=$(grep -m1 '^version[[:space:]]*=' "$CONFIG_FILE_PATH" | cut -d '=' -f 2 | tr -d '[:space:]')
+          if [[ -z "$VERSION" ]]; then
+            echo "version not found in $CONFIG_FILE_PATH"
+            exit 1
+          fi
+          echo "version: $VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"

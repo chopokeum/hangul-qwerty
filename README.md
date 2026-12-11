@@ -1,6 +1,7 @@
 # hangul-qwerty: 한/영타 변환기
 
-![coverage badge](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/chopokeum/5b6ae5c9433493a6fde1827bd8df0916/raw/hangul-qwerty-code-coverage-badge.json)
+[![Coverage](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/chopokeum/5b6ae5c9433493a6fde1827bd8df0916/raw/hangul-qwerty-code-coverage-badge.json)](https://gist.githubusercontent.com/chopokeum/5b6ae5c9433493a6fde1827bd8df0916)
+[![pypi](https://img.shields.io/endpoint?url=https://gist.githubusercontent.com/chopokeum/11694174fcb07be5b881191ef169cb32/raw/hangul-qwerty-pypi-badge.json)](https://pypi.python.org/pypi/hangul-qwerty)
 
 영문 자판으로 잘못 입력된 한글, 또는 한글 자판으로 잘못 입력된 영문을 변환하는 라이브러리입니다.
 
@@ -16,8 +17,25 @@ pip install hangul-qwerty
 
 ## 함수
 
-- `en_to_ko(text)` : 영문 자판으로 입력한 텍스트를 한글로 변환합니다.
-- `ko_to_en(text)` : 한글 자판으로 입력한 텍스트를 영문으로 변환합니다.
+### en_to_ko
+
+영문 자판으로 입력한 텍스트를 한글로 변환합니다.
+
+```python
+>>> import hangul_qwerty
+>>> hangul_qwerty.en_to_ko("wjfmf Qhqdkwntpdy")
+'저를 뽑아주세요'
+```
+
+### ko_to_en
+
+한글 자판으로 입력한 텍스트를 영문으로 변환합니다.
+
+```python
+>>> import hangul_qwerty
+>>> hangul_qwerty.ko_to_en("ㅛㅐㅕ 놰ㅕㅣㅇ ㅗㅑㄱㄷ ㅡㄷ!")
+'you should hire me!'
+```
 
 ## 변환 방식
 

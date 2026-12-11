@@ -1,0 +1,53 @@
+name: Publish to PyPI
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  get-configuration:
+    uses: ./.github/workflows/get-configuration.yml
+
+  publish:
+    needs: get-configuration
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+
+      - name: Install build
+        run: python -m pip install build
+
+      - name: Run build
+        run: python -m build --sdist
+
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ./dist/*.tar.gz
+
+      # https://github.com/marketplace/actions/pypi-publish
+      - name: Publish package distributions to PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          user: __token__
+          password: ${{ secrets.PYPI_API_TOKEN }}
+
+      - name: Update coverage badge
+        uses: schneegans/dynamic-badges-action@v1.9.0
+        with:
+          auth: ${{ secrets.GIST_SECRET }}
+          gistID: 11694174fcb07be5b881191ef169cb32
+          filename: hangul-qwerty-pypi-badge.json
+          label: pypi
+          message: ${{ needs.get-configuration.outputs.version }}
+          color: blue
+          namedLogo: pypi
