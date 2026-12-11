@@ -13,6 +13,11 @@ jobs:
   publish:
     needs: get-configuration
     runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/hangul-qwerty
+    permissions:
+      id-token: write
 
     steps:
       - name: Checkout
@@ -34,12 +39,8 @@ jobs:
         with:
           path: ./dist/*.tar.gz
 
-      # https://github.com/marketplace/actions/pypi-publish
       - name: Publish package distributions to PyPI
         uses: pypa/gh-action-pypi-publish@release/v1
-        with:
-          user: __token__
-          password: ${{ secrets.PYPI_API_TOKEN }}
 
       - name: Update coverage badge
         uses: schneegans/dynamic-badges-action@v1.9.0
